@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>할일 앱</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1 class="app__title">할일 앱</h1>
+        <p class="app__subtitle">추가 · 수정 · 삭제 (로컬 저장)</p>
+      </header>
+
+      <section class="composer" aria-label="할일 추가">
+        <label class="composer__label" for="todoInput">할일</label>
+        <div class="composer__row">
+          <input
+            id="todoInput"
+            class="composer__input"
+            type="text"
+            placeholder="예: 영어 단어 20개 외우기"
+            maxlength="120"
+          />
+          <button id="addBtn" class="composer__button" type="button">추가</button>
+        </div>
+        <p id="hint" class="composer__hint" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="list" aria-label="할일 목록">
+        <div class="list__header">
+          <h2 class="list__title">목록</h2>
+          <button id="clearAllBtn" class="list__clear" type="button" title="모두 삭제">
+            전체 삭제
+          </button>
+        </div>
+
+        <ul id="todoList" class="todo"></ul>
+
+        <div id="emptyState" class="empty" hidden>
+          <p class="empty__text">아직 할일이 없어요. 위에 입력하고 “추가”를 눌러보세요.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
+
